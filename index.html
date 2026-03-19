@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lebaran Bareng Sepupu & Keluarga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --kuning-cerah: #ffd700;
+            --hijau-daun: #2d6a4f;
+            --putih-bersih: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1b4332 0%, #081c15 100%);
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column; align-items: center;
+            min-height: 100vh; color: var(--putih-bersih);
+            overflow-x: hidden;
+        }
+
+        /* --- Header Foto --- */
+        .header-foto {
+            width: 100%; max-width: 550px;
+            margin-top: 25px; position: relative;
+            padding: 0 15px; box-sizing: border-box;
+        }
+        .header-foto img {
+            width: 100%; border-radius: 20px;
+            border: 4px solid var(--kuning-cerah);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        /* --- Kartu Pesan Modern --- */
+        .card {
+            width: 90%; max-width: 500px;
+            background: rgba(255, 255, 255, 0.95);
+            margin-top: -20px; padding: 30px;
+            border-radius: 20px; color: #333;
+            text-align: center; z-index: 10;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            background: var(--hijau-daun); color: white;
+            display: inline-block; padding: 5px 15px;
+            border-radius: 50px; font-size: 0.7rem;
+            margin-bottom: 15px; text-transform: uppercase;
+        }
+
+        #typing-area {
+            min-height: 120px; font-size: 0.95rem;
+            line-height: 1.7; color: #444;
+            padding: 15px; border-radius: 10px;
+            background: #f9f9f9; text-align: left;
+        }
+
+        /* --- Tombol Interaktif --- */
+        .btn-container {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 10px; width: 90%; max-width: 500px; margin-top: 20px;
+        }
+
+        button {
+            padding: 15px; border: none; border-radius: 12px;
+            font-family: 'Poppins', sans-serif; font-weight: 700;
+            cursor: pointer; transition: 0.2s;
+        }
+
+        .btn-msg { background: var(--putih-bersih); color: var(--hijau-daun); border: 2px solid var(--hijau-daun); }
+        .btn-msg:hover { background: var(--hijau-daun); color: white; transform: scale(1.05); }
+
+        .btn-takbir {
+            grid-column: span 2; background: var(--kuning-cerah);
+            color: #1b4332; font-size: 1rem; margin-top: 10px;
+        }
+
+        .footer { margin: 30px 0; font-size: 0.7rem; opacity: 0.7; }
+
+        /* Kursor Ngetik */
+        .cursor { display: inline-block; width: 3px; height: 1.2em; background: var(--hijau-daun); animation: blink 0.7s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div class="header-foto">
+        <img src="keluarga_sepupu.jpg" alt="Keluarga & Saudara sepupu">
+    </div>
+
+    <div class="card">
+        <div class="tagline">Eid Mubarak 1447 H</div>
+        <h2 style="margin:0 0 15px 0; color: var(--hijau-daun);">Halo Semuanya! 👋</h2>
+        
+        <div id="typing-area">
+            <p style="text-align:center; color:#999;">Klik tombol di bawah buat dengerin pesan dari Ade...</p>
+        </div>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn-msg" onclick="typeMessage('Keluarga')">🏡 Buat Keluarga</button>
+        <button class="btn-msg" onclick="typeMessage('Saudara')">😎 Buat Saudara</button>
+        <button class="btn-takbir" id="audioBtn" onclick="toggleAudio()">▶️ Putar Musik Takbiran</button>
+    </div>
+
+    <div class="footer">Created with ❤️ by Ade for Big Family</div>
+
+    <audio id="myAudio" loop>
+        <source src="takbiran.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const chat = {
+            'Keluarga': 'Selamat Lebaran buat Om, Bunda, Adek, Ai,Bg ipan, dan semua keluarga besar! Ade mohon maaf ya kalau selama ini ada salah kata atau tingkah laku yang kurang berkenan. Semoga kita semua selalu sehat dan berkumpul lagi di tahun depan. Love you all! ❤️',
+            'Saudara': 'Minal Aidin Wal Faizin gaess! Maafin Ade ya. Semoga lebaran kali ini THR kita semua cair melimpah ya! Haha. Tetep solid dan makin seru ya silaturahmi kita. Let\'s go makan opor bareng! 🍗🔥'
+        };
+
+        let typing = false;
+        function typeMessage(key) {
+            if (typing) return;
+            const target = document.getElementById('typing-area');
+            const text = chat[key];
+            target.innerHTML = '';
+            typing = true;
+
+            let i = 0;
+            function run() {
+                if (i < text.length) {
+                    target.innerHTML = text.substring(0, i + 1) + '<span class="cursor"></span>';
+                    i++;
+                    setTimeout(run, 40);
+                } else {
+                    target.innerHTML = text;
+                    typing = false;
+                }
+            }
+            run();
+        }
+
+        let isPlaying = false;
+        function toggleAudio() {
+            const a = document.getElementById('myAudio');
+            const b = document.getElementById('audioBtn');
+            if(!isPlaying) {
+                a.play().then(() => {
+                    b.innerText = "⏸️ Matikan Musik";
+                    isPlaying = true;
+                }).catch(() => alert("File takbiran.mp3 tidak ditemukan!"));
+            } else {
+                a.pause();
+                b.innerText = "▶️ Putar Musik Takbiran";
+                isPlaying = false;
+            }
+        }
+    </script>
+</body>
+</html>
